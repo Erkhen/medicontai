@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="mn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>AI яаж ажилладаг вэ?</title>
+<meta name="claude:search" content="AI гэж юу болох, ард нь яаж ажилладгийг тайлбарласан монгол хэлтэй интерактив танилцуулга. Слайдуудыг гүйлгэж, асуултын явах зам болон дараагийн үг таах жишээг туршина.">
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700&family=Golos+Text:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#eef1fb;--fg:#151a3a;--card:#fff;--ac:#3b36d6;--on:#fff;--a:#ffd166;--b:#8ee3c8;--c:#ffb3c7;color-scheme:light;box-sizing:border-box;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#11142b;--fg:#eef0ff;--card:#1c2042;--ac:#9d99ff;--on:#11142b;color-scheme:dark}}
+:root[data-theme=dark]{--bg:#11142b;--fg:#eef0ff;--card:#1c2042;--ac:#9d99ff;--on:#11142b;color-scheme:dark}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{background:var(--bg);color:var(--fg);font:18px/1.55 'Golos Text',system-ui,sans-serif;display:flex;flex-direction:column}
+main{flex:1;overflow:auto;display:flex;padding:24px}
+section{display:none;margin:auto;width:100%;max-width:820px}
+section.on{display:block}
+h1,h2{font-family:Unbounded,system-ui,sans-serif;line-height:1.2;margin:0 0 24px}
+h1{font-size:clamp(28px,7vw,60px)}
+h2{font-size:clamp(22px,4.5vw,36px)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:16px 0}
+.chips span{padding:8px 14px;border-radius:8px;background:var(--a);color:#151a3a;font-weight:600}
+.chips span:nth-child(3n+2){background:var(--b)}
+.chips span:nth-child(3n){background:var(--c)}
+.nest{border:2px solid var(--ac);border-radius:20px;padding:12px 16px;margin-top:10px}
+button{font:inherit;cursor:pointer;border:2px solid var(--ac);background:var(--card);color:var(--fg);border-radius:10px;padding:8px 14px}
+button:focus-visible{outline:3px solid var(--a);outline-offset:2px}
+button.sel{background:var(--ac);color:var(--on)}
+.box{background:var(--card);border-radius:14px;padding:18px;margin-top:14px}
+.bar{display:grid;grid-template-columns:130px 1fr 48px;gap:10px;align-items:center;margin:8px 0}
+.bar button{padding:4px 8px}
+.bar i{height:14px;background:var(--ac);border-radius:4px}
+nav{display:flex;gap:12px;align-items:center;justify-content:center;padding:12px}
+nav button:disabled{opacity:.35;cursor:default}
+.logo{position:fixed;top:12px;right:16px;height:64px;z-index:2}
+main{padding-top:88px!important}
+body.last-slide .logo,body.last-slide nav{display:none}
+body.last-slide main{padding:0!important}
+body.last-slide section:last-child.on{margin:0;width:100%;height:100%;max-width:none}
+body.last-slide #vid{width:100vw;height:100vh;max-height:none!important;border-radius:0;object-fit:contain}
+</style>
+</head>
+<body>
+<img class="logo" src="medicont.png" alt="Medicont лого">
+<main>
+<section>
+<h1>AI гэж юу вэ, яаж ажилладаг вэ?</h1>
+<p>Дэлгэцийн ард юу болдгийг хамтдаа задалж үзье.</p>
+<div class="chips"><span>Асуулт</span><span>token</span><span>тоо</span><span>магадлал</span><span>хариу</span></div>
+</section>
+<section>
+<h2>AI гэж юу вэ?</h2>
+<p>Хүний оюун шаарддаг ажлыг гүйцэтгэдэг компьютерын систем.</p>
+<div class="nest">AI: өргөн ойлголт
+<div class="nest">Machine learning: өгөгдлөөс сурдаг
+<div class="nest">Deep learning: олон давхар neural network
+<div class="nest">LLM: хэлний том загвар (ChatGPT, Claude зэргийн суурь)</div></div></div></div>
+</section>
+<section>
+<h2>Нэг асуултын аялал</h2>
+<p>Алхам бүр дээр дарж үзээрэй.</p>
+<div class="chips" id="steps"></div>
+<div class="box" id="info" aria-live="polite"></div>
+</section>
+<section>
+<h2>Текст тоо болдог</h2>
+<p>Загвар текстийг token гэх хэсгүүдэд хуваана. Token бүр дугаар авч, дугаар нь embedding буюу олон тооны жагсаалт болно.</p>
+<div class="chips"><span>Би · 512</span><span>ном · 8841</span><span>унш · 2307</span><span>иж · 95</span><span>байна · 1402</span></div>
+<p>Дээрх хуваалт, дугаар нь зөвхөн жишээ. Ойролцоо утгатай үгсийн embedding ихэвчлэн ойр байрладаг.</p>
+</section>
+<section>
+<h2>Token гэж яг юу вэ?</h2>
+<p>Token бол загварын уншиж, бичдэг хамгийн жижиг нэгж. Бүтэн үг, үгийн хэсэг, цэг таслал, зай ч байж болно. LEGO-ны хэсгүүд шиг тэдгээрээс дурын өгүүлбэр угсарна.</p>
+<p>Товч дарж хуваалтын жишээг үзээрэй.</p>
+<button onclick="tok('cat')">cat</button> <button onclick="tok('unbelievable')">unbelievable</button> <button onclick="tok('номнуудаасаа')">номнуудаасаа</button>
+<div class="chips" id="tk" aria-live="polite"></div>
+</section>
+<section>
+<h2>Яагаад token болгож хуваадаг вэ?</h2>
+<p>Хоолоо бүхлээр нь залгидаггүй, хазаж иддэг. AI ч бас текстийг жижиг хэсгээр авдаг.</p>
+<div class="chips"><span>ном</span><span>+ ын</span></div>
+<div class="chips"><span>ном</span><span>+ оос</span></div>
+<div class="chips"><span>ном</span><span>+ ууд</span></div>
+<div class="box">«ном» гэдэг хэсгийг нэг л удаа сураад, олон үгэнд дахин ашиглана.</div>
+</section>
+<section>
+<h2>Амьдрал дээрх жишээ</h2>
+<div class="box"><b>LEGO.</b> Цөөн төрлийн хэсгээр олон янзын байшин барьдаг шиг, token-оор ямар ч өгүүлбэр угсарна.</div>
+<div class="box"><b>Утасны гар.</b> «Би гэртээ» гэж бичихэд «харьж», «ирлээ» гэж санал болгодог. LLM үүнтэй төстэйгөөр, гэхдээ хамаагүй их контекст харж дараагийн token-ийг сонгоно.</div>
+<div class="box"><b>Такси.</b> Замын урт нэмэгдэх тусам төлбөр өсдөг шиг, API дээр token олшрох тусам зардал ихэвчлэн өснө.</div>
+<div class="box"><b>Ширээний талбай.</b> Ширээн дээр багтах цаас хязгаартай. Context window мөн адил нэг удаад харах token-оо хязгаарладаг.</div>
+</section>
+<section>
+<h2>Token яагаад чухал вэ?</h2>
+<div class="box"><b>Урт.</b> Загвар нэг удаад харж чадах token-ийн хязгаарыг context window гэдэг. Хэт урт яриа, баримт багтахгүй байж болно.</div>
+<div class="box"><b>Үнэ.</b> API үйлчилгээ ихэвчлэн оролт, гаралтын token-ийн тоогоор төлбөр авдаг.</div>
+<div class="box"><b>Монгол хэл.</b> Кирилл монгол бичвэр ижил утгатай англи бичвэрээс олон token болох нь элбэг.</div>
+<div class="box"><b>Үсэг тоолох.</b> Загвар үсэг бус token хардаг тул үгийн үсгийг тоолохдоо алдаж болно.</div>
+</section>
+<section>
+<h2>Attention: хэн хэнтэйгээ холбоотой вэ?</h2>
+<div class="box">«Нохой муурыг хөөв, тэр айсан байв.»</div>
+<p>«Тэр» нь хэн бэ? Transformer загвар үг бүр бусад үгстэй хэр холбоотойг жинлэдэг. Энд «айсан» гэдэг үг «тэр»-ийг муур байх магадлалтай гэж ойлгоход тусална.</p>
+</section>
+<section>
+<h2>Дараагийн үгийг таах</h2>
+<p>Үг дээр дарж өгүүлбэрийг үргэлжлүүлээрэй. Хувиуд нь зохиомол жишээ.</p>
+<div class="box" id="sent" aria-live="polite"></div>
+<div id="opts"></div>
+<button id="again">Дахин эхлэх</button>
+</section>
+<section>
+<h2>Яаж сургадаг вэ?</h2>
+<div class="box"><b>1. Pretraining.</b> Асар их текст дээр дараагийн token-ийг таалгана.</div>
+<div class="box"><b>2. Засвар.</b> Алдааг хэмжиж, загварын жин (параметр)-г бага багаар өөрчилнө.</div>
+<div class="box"><b>3. Fine-tuning.</b> Асуултад хэрэгтэй, аюулгүй хариулахыг сургана.</div>
+<p>Энгийн чатын үед загварын жин шууд өөрчлөгддөггүй.</p>
+</section>
+<section>
+<h2>Яагаад заримдаа алддаг вэ?</h2>
+<p>Загвар баримтыг бүртгэлээс хайхаас илүү, магадлалаар бичвэр үүсгэдэг. Тиймээс мэдэхгүй зүйлээ үнэмшилтэй зохиож болно.</p>
+<div class="chips"><span>Тоо, нэрийг шалга</span><span>Эх сурвалжийг нягтал</span><span>Нууц мэдээлэл бүү оруул</span></div>
+</section>
+<section>
+<video id="vid" src="video.mp4" controls playsinline preload="auto" style="display:block;width:100%;max-height:70vh;border-radius:12px"></video>
+</section>
+</main>
+<nav>
+<button id="prev" aria-label="Өмнөх">Өмнөх</button>
+<span id="num"></span>
+<button id="next" aria-label="Дараах">Дараах</button>
+</nav>
+<script>
+const $=id=>document.getElementById(id),S=[...document.querySelectorAll('section')];
+let n=0;
+function go(i){n=Math.max(0,Math.min(S.length-1,i));S.forEach((s,k)=>s.classList.toggle('on',k===n));$('num').textContent=(n+1)+' / '+S.length;$('prev').disabled=!n;$('next').disabled=n===S.length-1;document.body.classList.toggle('last-slide',n===S.length-1);const v=$('vid');if(S[n].contains(v)){v.play().catch(()=>{});}else v.pause()}
+$('prev').onclick=()=>go(n-1);$('next').onclick=()=>go(n+1);
+addEventListener('keydown',e=>{if(e.key==='ArrowRight')go(n+1);if(e.key==='ArrowLeft')go(n-1)});
+const T=[['Апп','Та асуултаа апп эсвэл вэб дээр бичнэ (frontend).'],['API сервер','Апп хүсэлтийг интернетээр илгээнэ. Сервер эрх, хязгаарыг шалгана.'],['Бэлтгэл','Заавар, өмнөх яриа, шинэ асуултыг нэгтгэж token болгоно.'],['Загвар (GPU)','GPU-тэй серверүүд дээрх neural network дараагийн token-уудыг тооцно.'],['Хариу','Хариу хэсэг хэсгээрээ буцаж, дэлгэц дээр урсаж гарна.']];
+T.forEach(([name,text],i)=>{const b=document.createElement('button');b.textContent=(i+1)+'. '+name;b.onclick=()=>{[...$('steps').children].forEach(x=>x.classList.toggle('sel',x===b));$('info').textContent=text};$('steps').append(b)});
+$('steps').firstChild.click();
+const W=[[['нийслэл',92],['хамгийн',5],['ард',3]],[['бол',81],['нь',16],['хот',3]],[['Улаанбаатар',96],['том',3],['Дархан',1]]];
+let w=0,t='Монгол Улсын';
+function draw(){$('sent').textContent=t+(w<3?' …':'.');$('opts').replaceChildren(...(W[w]||[]).map(([word,p])=>{const d=document.createElement('div');d.className='bar';const b=document.createElement('button');b.textContent=word;b.onclick=()=>{t+=' '+word;w++;draw()};const i=document.createElement('i');i.style.width=p+'%';const s=document.createElement('span');s.textContent=p+'%';d.append(b,i,s);return d}))}
+$('again').onclick=()=>{w=0;t='Монгол Улсын';draw()};
+function tok(w){const M={cat:['cat'],unbelievable:['un','believ','able'],'номнуудаасаа':['ном','нууд','аас','аа']};$('tk').replaceChildren(...M[w].map(x=>{const s=document.createElement('span');s.textContent=x;return s}));const p=document.createElement('p');p.textContent=M[w].length+' token (жишээ хуваалт, загвар бүрд өөр)';$('tk').append(p)}
+tok('номнуудаасаа');draw();go(location.search.includes('slide=13') || location.hash === '#last' ? S.length-1 : 0);
+</script>
+</body>
+</html>
