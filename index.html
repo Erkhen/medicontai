@@ -422,5 +422,56 @@ document.querySelectorAll('.view:not([data-shot="web"])').forEach(v => {
   img.src = `medicontmn.${types[0]}`;
 })();
 </script>
+<style>
+/* Гацалт, анивчилтгүй болгох засвар: өнгө, байрлал хэвээр */
+@media screen{
+.slide::before,.slide::after{filter:none!important;animation:none!important;opacity:.35}
+.slide::before{background:radial-gradient(closest-side,var(--cyan),transparent)}
+.slide::after{background:radial-gradient(closest-side,var(--red),transparent)}
+.slide h1,.slide h2{background:none!important;color:#cdefff!important}
+.on h1,.on h2{animation:rise .6s calc(.15s + var(--i)*.08s) backwards!important}
+.slide.on,#stage.back .slide.on{animation:inNext .5s ease backwards}
+.slide.out,#stage.back .slide.out{animation:outNext .5s ease forwards}
+.plus,.say{animation:none}
+.guy,.guy .box{animation-play-state:paused}
+.fun.on .guy,.fun.on .guy .box{animation-play-state:running}
+.ph img[style*="blur"]{filter:none!important;opacity:.25}
+}
+@keyframes inNext{from{opacity:0;translate:40px 0}}
+@keyframes inPrev{from{opacity:0;translate:-40px 0}}
+@keyframes outNext{to{opacity:0}}
+@keyframes rise{from{opacity:0;translate:0 30px}}
+@keyframes zoom{from{opacity:0;scale:.92}}
+@keyframes carry{50%{translate:745px 0}}
+</style>
+<script>
+(() => {
+  // Цэгэн дэвсгэр хөдөлгөөнгүй үлдэнэ
+  window.draw = () => {};
+  document.querySelectorAll('.ph').forEach(p => p.onmousemove = null);
+
+  // Амьд сайтуудыг зөвхөн тухайн слайд дээр байхад ачаална
+  const frames = [...document.querySelectorAll('.slide iframe')].map(f => ({f, url:f.getAttribute('src'), slide:f.closest('.slide'), on:false}));
+  const modal = document.getElementById('modal');
+  let timer;
+  function sync(){
+    frames.forEach(x => {
+      const on = x.slide.classList.contains('on') && modal.hidden;
+      if (!on && x.on) { x.f.src = 'about:blank'; x.on = false; }
+    });
+    clearTimeout(timer);
+    timer = setTimeout(() => frames.forEach((x, i) => {
+      if (x.on || !x.slide.classList.contains('on') || !modal.hidden) return;
+      x.on = true;
+      setTimeout(() => { if (x.on) x.f.src = x.url; }, (i % 4) * 500); // нэг нэгээр нь
+    }), 600);
+  }
+  frames.forEach(x => x.f.src = 'about:blank');
+  const watch = new MutationObserver(sync);
+  document.querySelectorAll('.slide').forEach(s => watch.observe(s, {attributes:true, attributeFilter:['class']}));
+  watch.observe(modal, {attributes:true, attributeFilter:['hidden']});
+  sync();
+})();
+</script>
 </body>
 </html>
